@@ -50,6 +50,7 @@ in {
     networking.firewall.interfaces.${settings.interface}.allowedTCPPorts = [ settings.port ];
     systemd.services.vaultwarden.wantedBy = lib.mkForce [ ];
     systemd.services.vaultwarden.serviceConfig = {
+      PrivateUsers = lib.mkForce false;
       ReadWritePaths = [ settings.dataPath ];
       RequiresMountsFor = [ settings.dataPath ];
     };
