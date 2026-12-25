@@ -13,6 +13,11 @@ in {
       default = "/srv/hanix/apps/vaultwarden";
       description = "ZFS-backed Vaultwarden database and attachment path.";
     };
+    interface = lib.mkOption {
+      type = lib.types.str;
+      default = "eth0";
+      description = "Private network interface allowed to reach Vaultwarden.";
+    };
   };
 
   config = lib.mkIf settings.enabled {
@@ -42,7 +47,7 @@ in {
       };
     };
 
-    networking.firewall.interfaces.eth0.allowedTCPPorts = [ settings.port ];
+    networking.firewall.interfaces.${settings.interface}.allowedTCPPorts = [ settings.port ];
     systemd.services.vaultwarden.wantedBy = lib.mkForce [ ];
     systemd.services.vaultwarden.serviceConfig = {
       ReadWritePaths = [ settings.dataPath ];
